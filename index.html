@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HABIB AYOMIDE — Web3 Developer</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="HABIB AYOMIDE — Web3 Developer, DeFi Researcher & Portfolio Builder">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <div class="brand">HABIB AYOMIDE</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#gigs">Gigs</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <div class="hero container" id="home" aria-label="Hero">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <img src="https://walrus.network/blob/uSJifL1zIrsslQ4ht2tX2ATnPiZoGAodVMsr5WgB5bc" alt="Habib Ayomide" class="profile-pic" alt="Habib Ayomide profile picture">
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="name">HABIB AYOMIDE</h1>
+        <p class="tagline">Web3 Developer · DeFi Researcher · Portfolio Builder<br><span class="muted">Passionate about decentralized tech</span></p>
+        <div class="cta-row">
+          <a class="btn primary" href="#gigs">See Gigs</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="container section about">
+      <h2>About</h2>
+      <p class="lead">
+        I'm a Web3 developer and DeFi researcher with experience in smart contract development, node setup and web apps.
+        I also write research papers and help projects ship secure, usable blockchain software.
+      </p>
+    </section>
+
+    <section id="skills" class="container section">
+      <h2>Skills & Services</h2>
+      <div class="grid skills-grid">
+        <div class="card reveal">
+          <h3>DeFi Research & Writing</h3>
+          <p>Research, reports and clear writing for protocols and initiatives.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Smart Contract Development</h3>
+          <p>Move / Solidity style patterns, audits, and production deployments.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Blockchain Development</h3>
+          <p>Full-stack dApp, indexing, on-chain integrations, tooling.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Node Setup & Maintenance</h3>
+          <p>Run nodes, validators, monitoring & uptime configurations.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Web Development</h3>
+          <p>Responsive UI, performant static sites, integrations.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Research Paper Writing</h3>
+          <p>Formal writeups, methodology, and publication-ready materials.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gigs" class="container section">
+      <h2>Gigs & Portfolio</h2>
+      <p class="lead">Below are upcoming entries—I'm preparing project pages and writeups. Click each to learn more (coming soon).</p>
+
+      <div class="grid gigs-grid">
+        <article class="gig-card reveal">
+          <div class="badge">Coming Soon</div>
+          <h3>DeFi Research: Protocol Analysis</h3>
+          <p>In-depth protocol analysis and risk report (publish soon).</p>
+        </article>
+
+        <article class="gig-card reveal">
+          <div class="badge">Coming Soon</div>
+          <h3>Smart Contract Build</h3>
+          <p>Reusable contract template and audit-ready deployment.</p>
+        </article>
+
+        <article class="gig-card reveal">
+          <div class="badge">Coming Soon</div>
+          <h3>Node Operations</h3>
+          <p>Managed node setup, monitoring, and uptime guarantees.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container section">
+      <h2>Contact</h2>
+      <p class="lead">Prefer email? Click the button to copy my address — or reach out on X / GitHub / LinkedIn.</p>
+
+      <div class="contact-row">
+        <button id="copy-email" class="btn primary">Copy Email</button>
+
+        <a class="btn ghost" href="https://www.twitter.com/habibayomide_" target="_blank" rel="noopener">🐦 X</a>
+        <a class="btn ghost" href="https://github.com/habibayomide" target="_blank" rel="noopener">💻 GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/habibayomide" target="_blank" rel="noopener">🔗 LinkedIn</a>
+      </div>
+
+      <p class="muted small">Email (copied to clipboard): <span id="email">ayomidehabib99@gmail.com</span></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Habib Ayomide • Built on Walrus</small>
+    </div>
+  </footer>
+
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // copy email to clipboard
+    document.getElementById('copy-email').addEventListener('click', async function () {
+      const email = document.getElementById('email').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(email);
+        this.textContent = 'Copied!';
+        setTimeout(()=> this.textContent = 'Copy Email', 1400);
+      } catch (e) {
+        alert('Copy failed — email: ' + email);
+      }
+    });
+
+    // reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
